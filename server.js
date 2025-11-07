@@ -4,6 +4,7 @@ import connectDB from './config/db.js';
 import authRoutes from './routes/auth.js';
 import jobRoutes from './routes/job.js';
 import userRoutes from './routes/user.js';
+import applicationRoutes from './routes/application.js';
 
 dotenv.config();
 connectDB();
@@ -15,6 +16,7 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/jobs', jobRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/applications', applicationRoutes);
 
 app.get('/', (req, res) => {
     res.send('Welcome to Job Board API');
